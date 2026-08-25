@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The UK Probate Guide — Flashcards</title>
+<style>
+  :root {
+    --navy: #1C2E4A;
+    --navy-light: #2E4266;
+    --gold: #B08D57;
+    --gold-light: #D9C4A0;
+    --ivory: #FBF9F5;
+    --card-bg: #FFFFFF;
+    --text-muted: #6B6B6B;
+    --success: #3B6D11;
+    --success-bg: #EAF3DE;
+    --warning: #854F0B;
+    --warning-bg: #FAEEDA;
+    --border: #E4E0D8;
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(28,46,74,0.08), 0 1px 2px rgba(28,46,74,0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--ivory);
+    color: var(--navy);
+    min-height: 100vh;
+  }
+  .serif { font-family: Georgia, "Times New Roman", Times, serif; }
+  .app { max-width: 480px; margin: 0 auto; min-height: 100vh; background: var(--ivory); position: relative; padding-bottom: 24px; }
+  .screen { padding: 24px 20px 20px; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  h1, h2, h3 { margin: 0 0 8px; }
+  h1 { font-size: 24px; font-weight: 700; }
+  h2 { font-size: 18px; font-weight: 700; }
+  h3 { font-size: 15px; font-weight: 700; }
+  p { line-height: 1.5; margin: 0 0 12px; }
+  .muted { color: var(--text-muted); font-size: 14px; }
+  .small { font-size: 13px; }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 13px 18px; border-radius: var(--radius); font-size: 15px; font-weight: 600;
+    border: 1.5px solid var(--navy); color: var(--navy); background: transparent;
+    transition: transform 0.1s ease, background 0.15s ease;
+    width: 100%;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--navy); color: white; border-color: var(--navy); }
+  .btn-gold { background: var(--gold); color: white; border-color: var(--gold); }
+  .btn-ghost { border-color: var(--border); color: var(--navy); }
+  .btn-sm { padding: 8px 14px; font-size: 13px; width: auto; }
+  .btn-row { display: flex; gap: 10px; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  input[type=text] {
+    width: 100%; padding: 13px 14px; border-radius: var(--radius); border: 1.5px solid var(--border);
+    font-size: 15px; font-family: inherit; background: white; color: var(--navy);
+  }
+  input[type=text]:focus { outline: none; border-color: var(--gold); }
+
+  .card-white {
+    background: var(--card-bg); border-radius: 12px; border: 1px solid var(--border);
+    padding: 16px; box-shadow: var(--shadow);
+  }
+
+  /* ---------- Login ---------- */
+  .login-hero {
+    background: var(--navy); color: white; border-radius: 16px; padding: 40px 24px;
+    text-align: center; margin-bottom: 24px;
+  }
+  .emblem { width: 64px; height: 64px; margin: 0 auto 16px; border: 2px solid var(--gold); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 28px; }
+  .login-hero h1 { font-size: 20px; color: white; }
+  .login-hero p { color: rgba(255,255,255,0.75); font-size: 13px; margin: 0; }
+  .disclaimer {
+    background: var(--warning-bg); color: var(--warning); border-radius: var(--radius);
+    padding: 12px 14px; font-size: 12.5px; line-height: 1.5; margin: 16px 0;
+  }
+
+  /* ---------- Dashboard ---------- */
+  .continue-card {
+    background: linear-gradient(0deg, var(--navy), var(--navy)); background: var(--navy);
+    color: white; border-radius: 14px; padding: 20px; margin-bottom: 20px;
+  }
+  .continue-card .label { font-size: 12px; color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .continue-card h3 { color: white; font-size: 17px; margin-bottom: 4px; }
+  .continue-card .meta { font-size: 13px; color: rgba(255,255,255,0.7); margin-bottom: 14px; }
+  .progress-ring-wrap { position: relative; width: 40px; height: 40px; }
+
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 20px; }
+  .stat-box { background: var(--card-bg); border-radius: var(--radius); padding: 12px 10px; text-align: center; border: 1px solid var(--border); }
+  .stat-box .num { font-size: 20px; font-weight: 700; color: var(--navy); }
+  .stat-box .lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  .deck-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .deck-tile {
+    background: var(--card-bg); border-radius: 12px; padding: 14px; border: 1px solid var(--border);
+    cursor: pointer; text-align: left; transition: border-color 0.15s;
+  }
+  .deck-tile:active { border-color: var(--gold); }
+  .deck-tile .icon { font-size: 20px; margin-bottom: 8px; display: block; }
+  .deck-tile h3 { font-size: 14px; margin-bottom: 2px; }
+  .deck-tile .count { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+  .mini-ring { width: 28px; height: 28px; }
+
+  .bottom-nav {
+    position: sticky; bottom: 0; background: white; border-top: 1px solid var(--border);
+    display: flex; padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+    margin-top: 24px;
+  }
+  .nav-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px; color: var(--text-muted); font-size: 10.5px; }
+  .nav-btn.active { color: var(--navy); font-weight: 700; }
+  .nav-icon { font-size: 20px; }
+
+  /* ---------- Deck detail sheet ---------- */
+  .sheet-overlay {
+    position: fixed; inset: 0; background: rgba(28,46,74,0.4); display: flex; align-items: flex-end;
+    justify-content: center; z-index: 50;
+  }
+  .sheet { background: var(--ivory); width: 100%; max-width: 480px; border-radius: 20px 20px 0 0; padding: 24px 20px 28px; }
+
+  /* ---------- Study screen ---------- */
+  .study-topbar { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+  .progress-track { flex: 1; height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--gold); border-radius: 3px; transition: width 0.25s ease; }
+  .icon-btn { font-size: 18px; color: var(--navy); padding: 4px; }
+  .icon-btn.bookmarked { color: var(--gold); }
+
+  .flip-scene { perspective: 1200px; margin-bottom: 18px; }
+  .flip-card {
+    position: relative; width: 100%; min-height: 260px; transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(0.4,0.0,0.2,1); cursor: pointer;
+  }
+  .flip-card.flipped { transform: rotateY(180deg); }
+  .flip-face {
+    position: absolute; inset: 0; backface-visibility: hidden; border-radius: 14px;
+    padding: 28px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; border: 1px solid var(--border); box-shadow: var(--shadow);
+  }
+  .flip-front { background: var(--card-bg); }
+  .flip-back { background: var(--navy); color: white; transform: rotateY(180deg); }
+  .face-label { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 14px; }
+  .flip-front .face-label { color: var(--gold); }
+  .flip-back .face-label { color: var(--gold-light); }
+  .face-text { font-size: 19px; line-height: 1.4; font-weight: 500; }
+  .flip-back .face-text { font-size: 15px; font-weight: 400; line-height: 1.55; }
+  .face-source { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; font-size: 11px; color: rgba(255,255,255,0.6); }
+  .tap-hint { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; font-size: 11px; color: var(--text-muted); }
+
+  .know-row { display: flex; gap: 10px; margin-bottom: 14px; }
+  .btn-learning { border: 1.5px solid var(--warning); color: var(--warning); background: var(--warning-bg); }
+  .btn-know { border: 1.5px solid var(--success); color: var(--success); background: var(--success-bg); }
+
+  .nav-row { display: flex; gap: 8px; align-items: center; }
+  .kbd-hint { text-align: center; font-size: 11px; color: var(--text-muted); margin-top: 14px; }
+  kbd { background: var(--border); border-radius: 3px; padding: 1px 5px; font-size: 10px; font-family: inherit; }
+
+  /* ---------- Summary ---------- */
+  .summary-icon { width: 56px; height: 56px; border-radius: 50%; background: var(--success-bg); color: var(--success);
+    display: flex; align-items: center; justify-content: center; font-size: 26px; margin: 0 auto 16px; }
+  .review-chip { display: inline-block; background: var(--warning-bg); color: var(--warning); font-size: 12.5px;
+    padding: 6px 10px; border-radius: 8px; margin: 3px 4px 3px 0; }
+
+  /* ---------- Roadmap / stats ---------- */
+  .roadmap { position: relative; padding: 10px 0 30px; }
+  .roadmap-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; position: relative; }
+  .roadmap-item:not(:last-child)::after {
+    content: ''; position: absolute; left: 17px; top: 38px; bottom: -10px; width: 2px; background: var(--border);
+  }
+  .roadmap-dot {
+    width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; z-index: 1; border: 2px solid var(--border); background: white; color: var(--text-muted);
+  }
+  .roadmap-dot.gold { background: var(--gold); border-color: var(--gold); color: white; }
+  .roadmap-dot.partial { background: white; border-color: var(--gold); color: var(--gold); }
+  .roadmap-title { font-size: 13.5px; font-weight: 600; }
+  .roadmap-sub { font-size: 11.5px; color: var(--text-muted); }
+
+  /* ---------- Settings ---------- */
+  .setting-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .setting-row:last-child { border-bottom: none; }
+  .toggle { width: 42px; height: 24px; border-radius: 12px; background: var(--border); position: relative; transition: background 0.15s; flex-shrink: 0; }
+  .toggle.on { background: var(--gold); }
+  .toggle::after { content: ''; position: absolute; width: 18px; height: 18px; border-radius: 50%; background: white; top: 3px; left: 3px; transition: left 0.15s; box-shadow: 0 1px 2px rgba(0,0,0,0.2); }
+  .toggle.on::after { left: 21px; }
+  .seg { display: flex; background: var(--border); border-radius: 8px; padding: 3px; gap: 3px; }
+  .seg button { flex: 1; padding: 6px 10px; font-size: 12.5px; border-radius: 6px; color: var(--text-muted); }
+  .seg button.active { background: white; color: var(--navy); font-weight: 600; }
+
+  .font-large .face-text { font-size: 23px; }
+  .font-large .flip-back .face-text { font-size: 18px; }
+
+  .toast {
+    position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
+    background: var(--navy); color: white; padding: 10px 18px; border-radius: 20px; font-size: 13px;
+    z-index: 100; box-shadow: var(--shadow); animation: toastIn 0.2s ease;
+  }
+  @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+  a { color: var(--navy); }
+  .empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); }
+  @media print {
+    .no-print { display: none !important; }
+    .app { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div id="app" class="app"></div>
+
+<script id="cards-data" type="application/json">[{"id":1,"type":"question","front":"Does an executor need formal legal training to act?","back":"No, but they must follow the legal process correctly — No legal training is required, but the law still holds executors personally accountable for following the correct process.","chapter":1,"source":"Ch. 1 — Understanding Your Role as an Executor"},{"id":2,"type":"question","front":"What is an administrator, as distinct from an executor?","back":"Someone appointed by the court when there's no valid will or available executor — An administrator is court-appointed, used specifically when there's no will or no executor able to act.","chapter":1,"source":"Ch. 1 — Understanding Your Role as an Executor"},{"id":3,"type":"question","front":"When can an executor typically start acting, compared to an administrator?","back":"An executor can start certain tasks before the grant is issued; an administrator cannot act until appointed — Executors derive authority from the will itself and can begin some tasks early; administrators have no authority until formally appointed.","chapter":1,"source":"Ch. 1 — Understanding Your Role as an Executor"},{"id":4,"type":"question","front":"Which document determines whether someone is an executor?","back":"A valid will naming them — Executors are defined by being named in a valid will; administrators are appointed by the court instead.","chapter":1,"source":"Ch. 1 — Understanding Your Role as an Executor"},{"id":5,"type":"question","front":"Does being the eldest child give an executor extra authority over how an estate is divided?","back":"No — only the will or intestacy rules determine division — Fiduciary duty applies regardless of birth order; only the will's terms (or intestacy rules) govern division.","chapter":1,"source":"Ch. 1 — Understanding Your Role as an Executor"},{"id":6,"type":"question","front":"What does organising the funeral entitle an executor to, in terms of estate decisions?","back":"No additional authority over how the estate is divided — Practical involvement, like organising a funeral, does not grant any additional legal authority over distribution decisions.","chapter":1,"source":"Ch. 1 — Understanding Your Role as an Executor"},{"id":7,"type":"question","front":"Can an executor be held personally liable for an honest mistake?","back":"Yes — liability doesn't require dishonesty, just an error in the process — Honest mistakes, such as distributing before debts are settled, can still create personal financial liability.","chapter":1,"source":"Ch. 1 — Understanding Your Role as an Executor"},{"id":8,"type":"question","front":"What does personal liability primarily protect against, from a legal design perspective?","back":"It incentivises executors to follow the correct process, protecting beneficiaries and creditors — The threat of personal liability exists to ensure executors follow the correct process, protecting everyone with a stake in the estate.","chapter":1,"source":"Ch. 1 — Understanding Your Role as an Executor"},{"id":9,"type":"question","front":"What is 'intermeddling', and why does it matter for renouncing?","back":"Taking action in the estate, such as contacting a bank, which can forfeit the right to renounce — Even small actions like contacting a bank can count as intermeddling, which can remove the option to renounce afterward.","chapter":1,"source":"Ch. 1 — Understanding Your Role as an Executor"},{"id":10,"type":"question","front":"What is the key difference between renouncing and choosing power reserved?","back":"Renouncing permanently gives up the role; power reserved preserves the right to join later — Renouncing is a permanent step away from the role, while power reserved keeps the door open to join the grant in future.","chapter":1,"source":"Ch. 1 — Understanding Your Role as an Executor"},{"id":11,"type":"question","front":"What happens to the right to renounce once an executor has intermeddled in the estate?","back":"It can be forfeited — Intermeddling — taking action in the estate — can remove the option to formally renounce afterward.","chapter":1,"source":"Ch. 1 — Understanding Your Role as an Executor"},{"id":12,"type":"question","front":"What kind of decisions often require agreement from all named co-executors?","back":"Property sales and the timing of distributions — Property sales and distribution timing typically need sign-off from all executors named on the grant.","chapter":1,"source":"Ch. 1 — Understanding Your Role as an Executor"},{"id":13,"type":"question","front":"Within how many days must a death typically be registered in England and Wales?","back":"5 days — Deaths must generally be registered within 5 days, weekends included, unless the coroner is involved.","chapter":2,"source":"Ch. 2 — The First Steps After a Death"},{"id":14,"type":"question","front":"What document is needed to register a death?","back":"The medical certificate of cause of death (MCCD) — The MCCD, issued by the treating doctor or hospital, is required to complete the registration.","chapter":2,"source":"Ch. 2 — The First Steps After a Death"},{"id":15,"type":"question","front":"What is recommended given limited register office appointment slots?","back":"Book an appointment as early as possible — Appointment slots are limited, so booking early helps ensure the 5-day registration deadline can be met.","chapter":2,"source":"Ch. 2 — The First Steps After a Death"},{"id":16,"type":"question","front":"How long can General Register Office (GRO) processing take for additional certificate copies ordered later?","back":"Up to 15 working days — Standard GRO processing for later copies can take up to 15 working days, considerably slower than ordering at registration.","chapter":2,"source":"Ch. 2 — The First Steps After a Death"},{"id":17,"type":"question","front":"What does the Tell Us Once service do?","back":"Notifies several government departments about a death in a single step — Tell Us Once is a free service that notifies multiple government departments at once, saving separate contact with each.","chapter":2,"source":"Ch. 2 — The First Steps After a Death"},{"id":18,"type":"question","front":"Who typically offers the Tell Us Once service to executors?","back":"The registrar, at the point of registration — Tell Us Once is usually offered by the registrar as part of the registration appointment.","chapter":2,"source":"Ch. 2 — The First Steps After a Death"},{"id":19,"type":"question","front":"Why might an insurer need to be notified if a solely owned property will stand empty?","back":"Standard home insurance often excludes or restricts cover for unoccupied properties — Most standard policies limit or exclude cover once a property is unoccupied, often after around 30 days.","chapter":2,"source":"Ch. 2 — The First Steps After a Death"},{"id":20,"type":"question","front":"After roughly how long might a property need to be flagged to the insurer as unoccupied?","back":"30 days — Many standard policies begin restricting or excluding cover once a property has stood empty for around 30 days.","chapter":2,"source":"Ch. 2 — The First Steps After a Death"},{"id":21,"type":"question","front":"Which asset type is specifically flagged as needing urgent attention due to access, not valuation, difficulty?","back":"Cryptocurrency — Cryptocurrency's main challenge is access — private keys and passwords — rather than establishing its value.","chapter":2,"source":"Ch. 2 — The First Steps After a Death"},{"id":22,"type":"question","front":"When is the grant of probate typically required by a bank or pension provider?","back":"For releasing or transferring larger balances — Smaller balances may be released with a death certificate alone, but larger balances typically require the grant.","chapter":2,"source":"Ch. 2 — The First Steps After a Death"},{"id":23,"type":"question","front":"What is one advantage of contacting institutions with a complete document set ready?","back":"It avoids delays caused by repeating searches for paperwork with each new institution — Gathering the standard documentation once makes each subsequent institution contact faster and less repetitive.","chapter":2,"source":"Ch. 2 — The First Steps After a Death"},{"id":24,"type":"question","front":"How are funeral costs typically classified in relation to the estate?","back":"As a priority debt of the estate — Funeral costs rank as a priority debt, payable before most other debts owed by the estate.","chapter":2,"source":"Ch. 2 — The First Steps After a Death"},{"id":25,"type":"question","front":"What is the National Will Register (Certainty)?","back":"A service that searches wills held by member firms across the UK for a fee — The National Will Register searches member firms' records for a fee when a will can't otherwise be located.","chapter":3,"source":"Ch. 3 — Locating and Interpreting the Will"},{"id":26,"type":"question","front":"What kind of fee applies to a National Will Register search?","back":"A paid fee, since it's a commercial service — The National Will Register operates as a paid, commercial search service, not a free public resource.","chapter":3,"source":"Ch. 3 — Locating and Interpreting the Will"},{"id":27,"type":"question","front":"How many witnesses must be present at the same time when a will is signed?","back":"Two — A valid will requires two witnesses, both present at the same time as the signing.","chapter":3,"source":"Ch. 3 — Locating and Interpreting the Will"},{"id":28,"type":"question","front":"What does 'knowledge and approval' mean in the context of will validity?","back":"The testator understood and approved the contents of the will — Knowledge and approval requires that the testator actually understood and approved what the will said, not merely signed it.","chapter":3,"source":"Ch. 3 — Locating and Interpreting the Will"},{"id":29,"type":"question","front":"What is a codicil?","back":"A separate document that amends an existing will without replacing it entirely — A codicil amends specific parts of a will — such as a gift or executor — while leaving the rest intact.","chapter":3,"source":"Ch. 3 — Locating and Interpreting the Will"},{"id":30,"type":"question","front":"If a codicil conflicts with the original will on a specific point, which prevails?","back":"The more recent document, on that specific point only — Only the specific conflicting point is overridden by the more recent document; everything else in the will still stands.","chapter":3,"source":"Ch. 3 — Locating and Interpreting the Will"},{"id":31,"type":"question","front":"Which of the following is a recognised ground for challenging a will's validity?","back":"Undue influence — Undue influence — pressure or coercion into signing — is a recognised ground for challenging validity, alongside capacity and execution issues.","chapter":3,"source":"Ch. 3 — Locating and Interpreting the Will"},{"id":32,"type":"question","front":"Does an informal family complaint automatically stop probate proceeding?","back":"No — it must be formally lodged as a caveat to have that effect — This is flagged as a common mistake — only a formal caveat has the legal effect of pausing probate.","chapter":3,"source":"Ch. 3 — Locating and Interpreting the Will"},{"id":33,"type":"question","front":"What is the current statutory legacy a surviving spouse receives first under intestacy, where there are children?","back":"£322,000 — The statutory legacy is currently £322,000, received by the spouse before the remaining estate is split.","chapter":3,"source":"Ch. 3 — Locating and Interpreting the Will"},{"id":34,"type":"question","front":"Do unmarried cohabiting partners inherit automatically under intestacy?","back":"No — however long the relationship lasted — Cohabiting partners have no automatic right to inherit under intestacy rules, regardless of relationship length.","chapter":3,"source":"Ch. 3 — Locating and Interpreting the Will"},{"id":35,"type":"question","front":"Who is generally entitled to apply for letters of administration first?","back":"A surviving spouse or civil partner — Entitlement to apply follows the same statutory priority order as inheritance, starting with a spouse or civil partner.","chapter":3,"source":"Ch. 3 — Locating and Interpreting the Will"},{"id":36,"type":"question","front":"What title does a person receive once granted letters of administration?","back":"Administrator — The person receiving letters of administration becomes the estate's administrator, distinct from an executor.","chapter":3,"source":"Ch. 3 — Locating and Interpreting the Will"},{"id":37,"type":"question","front":"Is there a single fixed legal threshold below which probate is never needed in England and Wales?","back":"No — each institution sets its own threshold at its own discretion — There's no statutory threshold; each bank, platform, or land registry decides for itself based on its own risk policy.","chapter":4,"source":"Ch. 4 — Do You Actually Need Probate?"},{"id":38,"type":"question","front":"What is the recommended first step in working out whether probate is needed?","back":"Contact each institution directly to ask what they require — Institutions vary significantly, so asking directly avoids applying for probate that wasn't actually necessary.","chapter":4,"source":"Ch. 4 — Do You Actually Need Probate?"},{"id":39,"type":"question","front":"Why might asking about probate requirements early save time?","back":"It avoids applying for probate that turns out not to be necessary — Confirming requirements with each institution first can save the time and £526 fee of an unnecessary application.","chapter":4,"source":"Ch. 4 — Do You Actually Need Probate?"},{"id":40,"type":"question","front":"Does a jointly held asset still count for inheritance tax purposes, even though it bypasses probate?","back":"Yes — it still forms part of the deceased's estate for IHT purposes — Survivorship affects how an asset transfers, not whether it counts toward the estate's inheritance tax position.","chapter":4,"source":"Ch. 4 — Do You Actually Need Probate?"},{"id":41,"type":"question","front":"What is the main practical effect of the right of survivorship for an executor?","back":"It removes the need for probate to transfer that specific asset — The key practical effect is bypassing probate for that specific asset — its IHT treatment is unaffected.","chapter":4,"source":"Ch. 4 — Do You Actually Need Probate?"},{"id":42,"type":"question","front":"Can a bank's threshold change depending on its own risk assessment of a specific estate?","back":"Yes — thresholds can vary case by case — A bank may apply a different threshold depending on its own risk assessment of the particular estate.","chapter":4,"source":"Ch. 4 — Do You Actually Need Probate?"},{"id":43,"type":"question","front":"What is the safest approach to determining if a specific account needs probate?","back":"Ask that institution directly rather than assuming a fixed rule applies — Because thresholds vary and are discretionary, asking directly is the most reliable way to confirm requirements.","chapter":4,"source":"Ch. 4 — Do You Actually Need Probate?"},{"id":44,"type":"question","front":"Where is the joint tenants vs tenants in common distinction formally recorded?","back":"On the property's title register — The Land Registry title register formally records how a property is jointly owned.","chapter":4,"source":"Ch. 4 — Do You Actually Need Probate?"},{"id":45,"type":"question","front":"Is probate needed to transfer a jointly held (joint tenancy) property to the survivor?","back":"No — it passes automatically by survivorship — Joint tenancy property transfers automatically to the surviving owner, without needing probate.","chapter":4,"source":"Ch. 4 — Do You Actually Need Probate?"},{"id":46,"type":"question","front":"Does every bank apply the same criteria for a small estates procedure?","back":"No — each institution sets its own criteria for when this route is available — Just as with probate thresholds, small estates criteria vary by institution and aren't standardised.","chapter":4,"source":"Ch. 4 — Do You Actually Need Probate?"},{"id":47,"type":"question","front":"What is Scotland's equivalent process to probate called?","back":"Confirmation — Scotland uses a distinct process called Confirmation, rather than probate.","chapter":4,"source":"Ch. 4 — Do You Actually Need Probate?"},{"id":48,"type":"question","front":"Which body handles probate in Northern Ireland?","back":"The Probate and Matrimonial Office of the High Court in Belfast — Northern Ireland's probate process is handled by the High Court's Probate and Matrimonial Office in Belfast.","chapter":4,"source":"Ch. 4 — Do You Actually Need Probate?"},{"id":49,"type":"question","front":"What date should be used when valuing every asset and liability in the estate?","back":"The date of death — Every valuation must reflect the date of death, not whenever the executor gets around to compiling it.","chapter":5,"source":"Ch. 5 — Valuing the Estate"},{"id":50,"type":"question","front":"Why does the date-of-death valuation matter beyond the initial estate figure?","back":"It's needed repeatedly — for the probate application, the IHT return, and final estate accounts — The same date-of-death figures are reused across multiple stages of administration, so accuracy at the outset matters.","chapter":5,"source":"Ch. 5 — Valuing the Estate"},{"id":51,"type":"question","front":"What value must HMRC-accepted property valuations reflect?","back":"The open market value at the date of death — HMRC requires the realistic open market value the property would have achieved on the date of death specifically.","chapter":5,"source":"Ch. 5 — Valuing the Estate"},{"id":52,"type":"question","front":"For smaller or clearly non-taxable estates, what might be sufficient instead of a RICS valuation?","back":"A written opinion of value from an estate agent on headed paper — A documented estate agent opinion, stating date of inspection and open market value, is often sufficient for smaller estates.","chapter":5,"source":"Ch. 5 — Valuing the Estate"},{"id":53,"type":"question","front":"How are bank and savings accounts typically valued for probate?","back":"Using a date-of-death balance statement from the provider — Institutions provide a specific date-of-death balance statement once shown a death certificate.","chapter":5,"source":"Ch. 5 — Valuing the Estate"},{"id":54,"type":"question","front":"If the date of death falls on a weekend, which trading day's prices should be used for the quarter-up rule?","back":"Whichever nearby trading day produces the lower value — Where the date of death isn't a trading day, the nearest trading day producing the lower value is used.","chapter":5,"source":"Ch. 5 — Valuing the Estate"},{"id":55,"type":"question","front":"Do most defined contribution pensions currently form part of the estate for inheritance tax?","back":"No — they usually sit outside the estate — Most DC pensions currently sit outside the IHT estate because the provider has discretion over who receives the fund.","chapter":5,"source":"Ch. 5 — Valuing the Estate"},{"id":56,"type":"question","front":"Do death-in-service benefits still need to be reported for the probate valuation?","back":"They generally don't need to be included, but the provider should still be notified promptly — While usually outside the estate valuation, prompt notification is still needed to check the nomination and initiate payment.","chapter":5,"source":"Ch. 5 — Valuing the Estate"},{"id":57,"type":"question","front":"What should an executor do even though pensions may sit outside the probate estate?","back":"Still notify the pension provider and employer promptly — Even where a pension is outside the estate, timely notification is needed to check the nomination and start payment.","chapter":5,"source":"Ch. 5 — Valuing the Estate"},{"id":58,"type":"question","front":"What is deducted from gross assets to calculate the estate's net value?","back":"Outstanding debts and liabilities — The net estate value is calculated by deducting all outstanding debts and liabilities from the gross asset total.","chapter":5,"source":"Ch. 5 — Valuing the Estate"},{"id":59,"type":"question","front":"What kind of documentation might evidence a deductible liability?","back":"A final mortgage statement or a credit card balance letter — Concrete documentary evidence, like statements or balance letters, supports each liability deducted from the estate.","chapter":5,"source":"Ch. 5 — Valuing the Estate"},{"id":60,"type":"question","front":"What other digital assets are easy to overlook, beyond cryptocurrency?","back":"PayPal balances, online business accounts, and monetised social media accounts — Digital assets without a paper trail — like PayPal balances or online business accounts — are frequently missed.","chapter":5,"source":"Ch. 5 — Valuing the Estate"},{"id":61,"type":"question","front":"What is the current standard nil-rate band?","back":"£325,000 — Every estate has a tax-free nil-rate band currently set at £325,000, above which the standard 40% rate can apply.","chapter":6,"source":"Ch. 6 — Inheritance Tax for Executors"},{"id":62,"type":"question","front":"What effect does a frozen nil-rate band have as asset values rise over time?","back":"More ordinary estates get pulled into inheritance tax — sometimes called fiscal drag — As values rise while the threshold stays fixed, more estates cross into taxable territory — this is fiscal drag.","chapter":6,"source":"Ch. 6 — Inheritance Tax for Executors"},{"id":63,"type":"question","front":"Who must a home be left to for the residence nil-rate band to apply?","back":"Direct descendants — children, grandchildren, or their spouses — The residence nil-rate band specifically requires the home to pass to direct descendants, not any beneficiary.","chapter":6,"source":"Ch. 6 — Inheritance Tax for Executors"},{"id":64,"type":"question","front":"By how much does the residence nil-rate band reduce for every £2 an estate exceeds £2 million?","back":"£1 — The taper reduces the residence nil-rate band by £1 for every £2 the estate's value exceeds £2 million.","chapter":6,"source":"Ch. 6 — Inheritance Tax for Executors"},{"id":65,"type":"question","front":"What happens to a deceased spouse's unused nil-rate band if everything passes to the surviving spouse?","back":"The unused percentage can be transferred to boost the survivor's own allowance later — An unused allowance percentage can transfer to the surviving spouse, to be claimed on their own death.","chapter":6,"source":"Ch. 6 — Inheritance Tax for Executors"},{"id":66,"type":"question","front":"When calculating a transferred nil-rate band, which figures are used?","back":"The current allowance figures at the time of the second death — The transferred percentage is applied to the allowance figures current at the second death, not historic ones.","chapter":6,"source":"Ch. 6 — Inheritance Tax for Executors"},{"id":67,"type":"question","front":"When is a full IHT400 account required?","back":"When the estate's value exceeds the available nil-rate band, or involves trusts, foreign assets, or large gifts — IHT400 is required for estates that don't qualify as excepted, due to value, trusts, foreign assets, or significant gifts.","chapter":6,"source":"Ch. 6 — Inheritance Tax for Executors"},{"id":68,"type":"question","front":"Which of the following would typically require a full IHT400 rather than excepted estate reporting?","back":"An estate involving significant lifetime gifts over £250,000 in the last 7 years — Significant lifetime gifts, trusts, or foreign assets typically push an estate out of the excepted category.","chapter":6,"source":"Ch. 6 — Inheritance Tax for Executors"},{"id":69,"type":"question","front":"From April 2026, how is 100% relief on Business Property Relief and Agricultural Property Relief capped?","back":"At the first £1 million combined, with 50% relief above that — From April 2026, unlimited 100% relief on qualifying business and agricultural assets is capped at the first £1 million.","chapter":6,"source":"Ch. 6 — Inheritance Tax for Executors"},{"id":70,"type":"question","front":"Is the spouse exemption limited to transfers made during marriage, or does it also apply on death?","back":"It applies to both lifetime and on-death transfers — The spouse exemption covers both lifetime gifts and transfers on death between UK-domiciled spouses or civil partners.","chapter":6,"source":"Ch. 6 — Inheritance Tax for Executors"},{"id":71,"type":"question","front":"Over how many years can HMRC allow instalment payments for property or business-related IHT?","back":"10 annual instalments — HMRC permits payment by 10 annual instalments for tax attributable to property or business assets.","chapter":6,"source":"Ch. 6 — Inheritance Tax for Executors"},{"id":72,"type":"question","front":"Does taper relief reduce the value of a gift for IHT purposes?","back":"No — it only reduces the tax rate charged on the portion above the nil-rate band — This is a common misunderstanding: taper relief adjusts the tax rate applied, not the underlying value of the gift.","chapter":6,"source":"Ch. 6 — Inheritance Tax for Executors"},{"id":73,"type":"question","front":"Which form do executors use when there's a valid will?","back":"PA1P — PA1P is the application form used by executors when there's a valid will naming them.","chapter":7,"source":"Ch. 7 — Applying for the Grant of Probate"},{"id":74,"type":"question","front":"Through which service are both PA1P and PA1A submitted?","back":"The HMCTS Probate Service — Both application routes are submitted through the same HMCTS Probate Service.","chapter":7,"source":"Ch. 7 — Applying for the Grant of Probate"},{"id":75,"type":"question","front":"From the application stage onward, how similar is the practical process for PA1P and PA1A?","back":"Almost identical — Once the correct form is chosen, the practical steps that follow are almost identical for both routes.","chapter":7,"source":"Ch. 7 — Applying for the Grant of Probate"},{"id":76,"type":"question","front":"What is recommended before starting the online probate application?","back":"Having the estate valuation, IHT reference, and original will ready — Gathering key documents and figures beforehand avoids a stalled, half-finished application.","chapter":7,"source":"Ch. 7 — Applying for the Grant of Probate"},{"id":77,"type":"question","front":"What is described as the most common reason applications get 'stopped' by HMCTS?","back":"Small inconsistencies, such as a name not matching the will exactly — Minor inconsistencies — like mismatched names or unreconciled values — are the leading cause of stopped applications.","chapter":7,"source":"Ch. 7 — Applying for the Grant of Probate"},{"id":78,"type":"question","front":"What happens if a co-executor is not applying alongside the main applicant?","back":"The application must confirm whether they're renouncing or have power reserved — The status of any non-applying co-executor — renouncing or power reserved — must be confirmed as part of the process.","chapter":7,"source":"Ch. 7 — Applying for the Grant of Probate"},{"id":79,"type":"question","front":"What fee applies to estates valued at £5,000 or under?","back":"No fee at all — Estates worth £5,000 or less continue to pay no probate application fee.","chapter":7,"source":"Ch. 7 — Applying for the Grant of Probate"},{"id":80,"type":"question","front":"What form is used to apply for Help with Fees?","back":"EX160 — Form EX160 is used to apply for a reduction or waiver of the probate fee under Help with Fees.","chapter":7,"source":"Ch. 7 — Applying for the Grant of Probate"},{"id":81,"type":"question","front":"What should be included with posted documents to help HMCTS match them to the application?","back":"A covering note with the application reference number — Including the reference number helps HMCTS connect the posted originals to the correct online submission.","chapter":7,"source":"Ch. 7 — Applying for the Grant of Probate"},{"id":82,"type":"question","front":"What is the consequence of sending a photocopy of the will instead of the original?","back":"HMCTS will stop the application and wait for the original — A photocopy is not accepted for the will itself; HMCTS pauses the application until the original is received.","chapter":7,"source":"Ch. 7 — Applying for the Grant of Probate"},{"id":83,"type":"question","front":"What happens to timelines when an application is 'stopped'?","back":"They take significantly longer, sometimes well beyond typical estimates — Stopped applications, needing clarification or missing documents, can take considerably longer than typical cases.","chapter":7,"source":"Ch. 7 — Applying for the Grant of Probate"},{"id":84,"type":"question","front":"Why might a bank, investment platform, and the Land Registry each want their own certified copy of the grant?","back":"Each institution requires its own original, not a photocopy — As with death certificates, every institution typically wants its own original certified copy of the grant.","chapter":7,"source":"Ch. 7 — Applying for the Grant of Probate"},{"id":85,"type":"question","front":"What is the first step recommended for identifying the deceased's debts?","back":"Gathering mortgage statements, loan agreements, credit card bills, and other paperwork — Gathering all identifiable paperwork is the recommended first step in building a full picture of the deceased's debts.","chapter":8,"source":"Ch. 8 — Managing Debts, Creditors, and Statutory Notices"},{"id":86,"type":"question","front":"In a solvent estate, what does following the correct debt-payment order mainly affect?","back":"Timing, since every creditor is eventually paid in full regardless — In a solvent estate, the order mainly affects timing, since ultimately every creditor receives full payment.","chapter":8,"source":"Ch. 8 — Managing Debts, Creditors, and Statutory Notices"},{"id":87,"type":"question","front":"Where do funeral and testamentary expenses rank in the debt priority order?","back":"Second, after secured debts — Funeral and testamentary expenses rank second, just behind secured debts, in the standard priority order.","chapter":8,"source":"Ch. 8 — Managing Debts, Creditors, and Statutory Notices"},{"id":88,"type":"question","front":"What piece of legislation allows executors to place a formal notice inviting unknown creditors to come forward?","back":"Section 27 of the Trustee Act 1925 — Section 27 of the Trustee Act 1925 provides the basis for placing this kind of protective notice.","chapter":8,"source":"Ch. 8 — Managing Debts, Creditors, and Statutory Notices"},{"id":89,"type":"question","front":"Is placing a Section 27 notice a strict legal requirement for every estate?","back":"No — it's standard, sensible practice, but not mandatory — Section 27 notices are optional but strongly recommended practice, not a strict legal requirement for every estate.","chapter":8,"source":"Ch. 8 — Managing Debts, Creditors, and Statutory Notices"},{"id":90,"type":"question","front":"Who pays for the Section 27 notice?","back":"The estate, as an administration expense — The cost is paid from the estate itself as an administration expense, not from the executor's own funds.","chapter":8,"source":"Ch. 8 — Managing Debts, Creditors, and Statutory Notices"},{"id":91,"type":"question","front":"What happens to Section 27 protection if the estate is distributed before the two months expire?","back":"The protection is forfeited entirely — Distributing before the full notice period expires forfeits the protection, even if done in good faith.","chapter":8,"source":"Ch. 8 — Managing Debts, Creditors, and Statutory Notices"},{"id":92,"type":"question","front":"What must an executor do to actually benefit from Section 27 protection?","back":"Place the notice properly and wait out the full notice period before distributing — The protection only applies if the notice was correctly placed and the full waiting period was observed before distribution.","chapter":8,"source":"Ch. 8 — Managing Debts, Creditors, and Statutory Notices"},{"id":93,"type":"question","front":"When is an estate considered insolvent?","back":"When its debts exceed its assets — An estate is insolvent specifically when its total debts are greater than its total assets.","chapter":8,"source":"Ch. 8 — Managing Debts, Creditors, and Statutory Notices"},{"id":94,"type":"question","front":"In an insolvent estate, what happens to creditors ranked lower in the hierarchy?","back":"They may receive nothing at all, lawfully — Lower-ranked creditors may lawfully receive nothing if funds run out following the correct hierarchy.","chapter":8,"source":"Ch. 8 — Managing Debts, Creditors, and Statutory Notices"},{"id":95,"type":"question","front":"What is the risk of paying an insolvent estate's creditors out of the correct order?","back":"The executor can become personally liable for the resulting shortfall — Deviating from the correct hierarchy, even for a sympathetic creditor, risks personal liability for the executor.","chapter":8,"source":"Ch. 8 — Managing Debts, Creditors, and Statutory Notices"},{"id":96,"type":"question","front":"What is needed to protect an executor when a beneficiary is known to exist but can't be located?","back":"A separate solution, such as a Benjamin Order or missing-beneficiary indemnity insurance — A missing beneficiary requires its own specific protection, separate from the Section 27 unknown-creditor notice.","chapter":8,"source":"Ch. 8 — Managing Debts, Creditors, and Statutory Notices"},{"id":97,"type":"question","front":"What do most executors open once the grant is received?","back":"A dedicated estate bank account, separate from their own finances — A separate estate account keeps estate funds clearly apart from the executor's personal finances.","chapter":9,"source":"Ch. 9 — Collecting In and Distributing the Estate"},{"id":98,"type":"question","front":"What happens to a property's value for tax purposes once it passes through probate?","back":"It resets to its probate (date-of-death) value — The probate value becomes the new base value used for calculating any future capital gains tax.","chapter":9,"source":"Ch. 9 — Collecting In and Distributing the Estate"},{"id":99,"type":"question","front":"In what order are specific gifts, pecuniary legacies, and the residue generally settled?","back":"Specific gifts and pecuniary legacies first, then the residue — Legacies and specific gifts are settled before the residue, since the residue is only what's left after everything else.","chapter":9,"source":"Ch. 9 — Collecting In and Distributing the Estate"},{"id":100,"type":"question","front":"Why is preparing estate accounts described as more than just good practice?","back":"It's the executor's clearest protection if a beneficiary later questions a figure — Clear accounts are the strongest evidence an executor has if a distribution figure is later disputed.","chapter":9,"source":"Ch. 9 — Collecting In and Distributing the Estate"},{"id":101,"type":"question","front":"What is the 'executor's year'?","back":"The common-law period, up to 12 months, before beneficiaries can demand distribution — The executor's year gives up to 12 months to complete administration before beneficiaries can demand distribution.","chapter":9,"source":"Ch. 9 — Collecting In and Distributing the Estate"},{"id":102,"type":"question","front":"What is required to complete the digital statement of truth?","back":"An online declaration, without needing a notary or sworn oath in person — The digital statement of truth replaces the old sworn oath and is completed entirely online.","chapter":9,"source":"Ch. 9 — Collecting In and Distributing the Estate"},{"id":103,"type":"question","front":"Roughly what percentage increase did the July 2026 fee change represent?","back":"75% — The rise from £300 to £526 represents a 75% increase in the standard probate application fee.","chapter":9,"source":"Ch. 9 — Collecting In and Distributing the Estate"},{"id":104,"type":"question","front":"What was the cost of an extra certified copy of the grant before the July 2026 fee change?","back":"£1.50 — Extra certified copies cost £1.50 each before rising to £2.00 following the July 2026 changes.","chapter":9,"source":"Ch. 9 — Collecting In and Distributing the Estate"},{"id":105,"type":"question","front":"In an insolvent estate, where does interest on debts rank relative to unsecured creditors?","back":"After unsecured creditors, but before deferred debts — Interest on debts ranks below unsecured creditors but above deferred debts in the insolvent estate hierarchy.","chapter":9,"source":"Ch. 9 — Collecting In and Distributing the Estate"},{"id":106,"type":"question","front":"Is the grant of probate needed to access a jointly held bank account?","back":"No — jointly held accounts pass by survivorship, without needing the grant — Survivorship means the grant isn't required for jointly held accounts, unlike solely held ones.","chapter":9,"source":"Ch. 9 — Collecting In and Distributing the Estate"},{"id":107,"type":"question","front":"Which is settled first: a pecuniary legacy or the residue?","back":"The pecuniary legacy — Pecuniary legacies, like specific gifts, are settled before the residue is calculated and distributed.","chapter":9,"source":"Ch. 9 — Collecting In and Distributing the Estate"},{"id":108,"type":"question","front":"What situation might tempt an executor to make an early interim distribution?","back":"A beneficiary experiencing genuine financial hardship — Genuine hardship is cited as a common, understandable reason executors consider an early interim distribution.","chapter":9,"source":"Ch. 9 — Collecting In and Distributing the Estate"},{"id":109,"type":"question","front":"What is the typical consequence of distributing an estate before debts are paid?","back":"Personal liability for the shortfall to creditors — Distributing before debts are settled is the classic trigger for personal liability if a shortfall later emerges.","chapter":10,"source":"Ch. 10 — Executor Duties, Liability, and Avoiding Costly Mistakes"},{"id":110,"type":"question","front":"What consequence can follow from under- or over-valuing estate assets?","back":"HMRC penalties, or an inaccurate distribution to beneficiaries — Valuation errors can trigger HMRC penalties or lead to beneficiaries receiving an incorrect share.","chapter":10,"source":"Ch. 10 — Executor Duties, Liability, and Avoiding Costly Mistakes"},{"id":111,"type":"question","front":"What consequence can follow from missing a tax deadline?","back":"Interest and penalties, sometimes payable from the executor's own funds — Missed tax deadlines can trigger interest and penalties, which may fall on the executor personally if estate funds are gone.","chapter":10,"source":"Ch. 10 — Executor Duties, Liability, and Avoiding Costly Mistakes"},{"id":112,"type":"question","front":"What kind of pressure most often drives executors to distribute too early?","back":"Emotional pressure from grieving beneficiaries wanting closure — The pressure to distribute early is usually emotional rather than a genuine legal or practical requirement.","chapter":10,"source":"Ch. 10 — Executor Duties, Liability, and Avoiding Costly Mistakes"},{"id":113,"type":"question","front":"What can HMRC impose if inheritance tax is paid late due to carelessness or deliberate delay?","back":"Interest, and in some cases financial penalties — Late payment can trigger interest and, in cases of carelessness or deliberate delay, additional financial penalties.","chapter":10,"source":"Ch. 10 — Executor Duties, Liability, and Avoiding Costly Mistakes"},{"id":114,"type":"question","front":"Why does correct sequencing (value, tax, debts, then distribution) matter, beyond just good practice?","back":"It is genuine self-protection against personal liability — Following the correct sequence throughout is framed as direct self-protection, not merely a procedural nicety.","chapter":10,"source":"Ch. 10 — Executor Duties, Liability, and Avoiding Costly Mistakes"},{"id":115,"type":"question","front":"What did Michael fail to do before buying his mother's car from the estate?","back":"Obtain written agreement from his co-beneficiaries first — Michael paid a fair price but hadn't secured written consent from his siblings first, technically breaching the self-dealing rule.","chapter":10,"source":"Ch. 10 — Executor Duties, Liability, and Avoiding Costly Mistakes"},{"id":116,"type":"question","front":"What is the underlying purpose of requiring an executor to treat all beneficiaries, including themselves, impartially?","back":"To uphold fiduciary duty and protect against self-interest influencing decisions — Impartiality requirements exist to protect the fiduciary duty owed to all beneficiaries, not just the executor's own interests.","chapter":10,"source":"Ch. 10 — Executor Duties, Liability, and Avoiding Costly Mistakes"},{"id":117,"type":"question","front":"What does missing beneficiary insurance cover?","back":"A beneficiary who was untraceable at distribution later coming forward — This specific cover addresses the risk of an untraceable beneficiary appearing after the estate has already been distributed.","chapter":10,"source":"Ch. 10 — Executor Duties, Liability, and Avoiding Costly Mistakes"},{"id":118,"type":"question","front":"What does Section 27 insurance offer, relative to placing a Gazette notice?","back":"An alternative or supplement, also covering unknown creditor claims — Section 27 insurance serves a similar purpose to a Gazette notice, covering the risk of unknown creditor claims.","chapter":10,"source":"Ch. 10 — Executor Duties, Liability, and Avoiding Costly Mistakes"},{"id":119,"type":"question","front":"What kind of estate might benefit most from considering executor insurance?","back":"A complex estate with distant or untraceable relatives, or family estrangement — Complexity, untraceable relatives, or estrangement all increase the specific risks these insurance products are designed for.","chapter":10,"source":"Ch. 10 — Executor Duties, Liability, and Avoiding Costly Mistakes"},{"id":120,"type":"question","front":"Why are contemporaneous records more persuasive than a later recollection?","back":"They provide direct evidence made at the time, rather than a reconstructed memory — Records made at the time of the decision are far more credible than an honest but unsupported later recollection.","chapter":10,"source":"Ch. 10 — Executor Duties, Liability, and Avoiding Costly Mistakes"},{"id":121,"type":"question","front":"What does challenging a will's validity actually argue?","back":"That the will itself is invalid — A validity challenge argues the will itself is invalid, as opposed to accepting it but disputing fairness of provision.","chapter":11,"source":"Ch. 11 — Handling Disputes and Contentious Probate"},{"id":122,"type":"question","front":"What is lodged at the Probate Registry to formally prevent a grant being issued during a validity dispute?","back":"A caveat — A caveat is the formal mechanism that pauses the grant process while a validity dispute is resolved.","chapter":11,"source":"Ch. 11 — Handling Disputes and Contentious Probate"},{"id":123,"type":"question","front":"If a validity challenge succeeds, what typically happens?","back":"An earlier will or the intestacy rules apply instead — A successful validity challenge typically means falling back to an earlier will, or intestacy if there isn't one.","chapter":11,"source":"Ch. 11 — Handling Disputes and Contentious Probate"},{"id":124,"type":"question","front":"What does the Inheritance (Provision for Family and Dependants) Act 1975 allow?","back":"Certain people to ask the court for reasonable financial provision, even from a valid will — The 1975 Act allows specific eligible people to seek reasonable financial provision, even where the will is entirely valid.","chapter":11,"source":"Ch. 11 — Handling Disputes and Contentious Probate"},{"id":125,"type":"question","front":"Within how long of the grant must a 1975 Act claim generally be brought?","back":"Six months — The 1975 Act imposes a strict six-month deadline from the date of the grant, with limited exceptions.","chapter":11,"source":"Ch. 11 — Handling Disputes and Contentious Probate"},{"id":126,"type":"question","front":"Why do many executors wait out the six-month 1975 Act window before final distribution?","back":"To reduce the risk of distributing before a valid claim could still be brought — Waiting out this window reduces the risk of a later 1975 Act claim complicating an already-completed distribution.","chapter":11,"source":"Ch. 11 — Handling Disputes and Contentious Probate"},{"id":127,"type":"question","front":"What is often the fastest, cheapest way to resolve a co-executor disagreement?","back":"Resolving it informally, or having one executor step back with power reserved — Informal resolution or power reserved is typically faster and cheaper than a formal court application.","chapter":11,"source":"Ch. 11 — Handling Disputes and Contentious Probate"},{"id":128,"type":"question","front":"What risk does letting a co-executor disagreement stall the estate indefinitely create?","back":"Delay itself can become a source of liability if beneficiaries are left waiting unreasonably long — Unreasonable delay caused by unresolved disagreement can itself expose executors to liability concerns.","chapter":11,"source":"Ch. 11 — Handling Disputes and Contentious Probate"},{"id":129,"type":"question","front":"What is an executor's core duty when a beneficiary is simply dissatisfied with the will's terms?","back":"To carry out the will's actual terms, not to manage everyone's feelings about them — The executor's duty is to implement the will correctly, even where a beneficiary is unhappy with its terms.","chapter":11,"source":"Ch. 11 — Handling Disputes and Contentious Probate"},{"id":130,"type":"question","front":"What is recommended if an executor receives a formal legal document relating to the estate?","back":"Take advice promptly, since deadlines are often short and strictly enforced — Formal legal documents often carry short, strict deadlines, making prompt advice important.","chapter":11,"source":"Ch. 11 — Handling Disputes and Contentious Probate"},{"id":131,"type":"question","front":"What do courts increasingly expect parties to have attempted before proceeding to a full hearing?","back":"Genuine alternative dispute resolution, such as mediation — Courts increasingly expect genuine attempts at mediation or negotiation before a full hearing is pursued.","chapter":11,"source":"Ch. 11 — Handling Disputes and Contentious Probate"},{"id":132,"type":"question","front":"What is an executor's expected role in most disputes between beneficiaries?","back":"To remain neutral, rather than take a side — Executors are expected to administer the estate correctly, remaining neutral rather than advocating for one outcome.","chapter":11,"source":"Ch. 11 — Handling Disputes and Contentious Probate"},{"id":133,"type":"question","front":"What should final estate accounts typically show?","back":"What came in, what was paid out, and how the remaining balance was distributed — A clear account of everything collected, paid out, and distributed is what final estate accounts should cover.","chapter":12,"source":"Ch. 12 — Closing the Estate"},{"id":134,"type":"question","front":"What is a 'receipt and discharge'?","back":"A beneficiary's written confirmation of receiving their share and accepting the accounts — A receipt and discharge is the beneficiary's written confirmation they've received their share and accept the accounts.","chapter":12,"source":"Ch. 12 — Closing the Estate"},{"id":135,"type":"question","front":"What is the general limitation period for most other claims against an estate?","back":"12 years — Most other claims against an estate are generally subject to a 12-year limitation period.","chapter":12,"source":"Ch. 12 — Closing the Estate"},{"id":136,"type":"question","front":"Does an executor's position disappear entirely once the estate is closed?","back":"No — if something is later discovered, they may need to act again — The executor's role doesn't fully disappear, since a later discovery can require them to act again.","chapter":12,"source":"Ch. 12 — Closing the Estate"},{"id":137,"type":"question","front":"What does discovering a minor asset after closing generally represent, provided records were kept well?","back":"A minor footnote rather than a complication — With good original records, a late discovery is usually a small, manageable follow-up rather than a major issue.","chapter":12,"source":"Ch. 12 — Closing the Estate"},{"id":138,"type":"question","front":"Besides interest, what else can HMRC impose for late inheritance tax payment involving carelessness?","back":"Financial penalties — Careless or deliberate late payment can trigger financial penalties on top of ordinary interest charges.","chapter":12,"source":"Ch. 12 — Closing the Estate"},{"id":139,"type":"question","front":"What kind of note is recommended alongside records of significant decisions during administration?","back":"A brief note of the decision and why it was made — Briefly recording the reasoning behind significant decisions strengthens the executor's position if questioned later.","chapter":12,"source":"Ch. 12 — Closing the Estate"},{"id":140,"type":"question","front":"What is the effect of a caveat once lodged, until the dispute is resolved?","back":"It prevents the Probate Registry from issuing a grant — A caveat's core legal effect is to pause the grant process until the underlying dispute is resolved.","chapter":12,"source":"Ch. 12 — Closing the Estate"},{"id":141,"type":"question","front":"What is one practical reason co-executor disputes are worth resolving quickly?","back":"Ongoing deadlock can itself create liability risk through unreasonable delay — Beyond the dispute itself, the resulting delay can create its own liability exposure if left unresolved too long.","chapter":12,"source":"Ch. 12 — Closing the Estate"},{"id":142,"type":"question","front":"What does mediation typically require from both parties that court proceedings do not?","back":"Mutual agreement on the final outcome — Mediation produces an outcome both parties agree to, unlike court, where a judge imposes the result.","chapter":12,"source":"Ch. 12 — Closing the Estate"},{"id":143,"type":"question","front":"What kind of estate features might make formal, solicitor-prepared accounts worth the cost?","back":"Multiple properties, ongoing income, or several classes of beneficiary — Genuine complexity — multiple properties, income streams, or beneficiary classes — is where formal accounts add real value.","chapter":12,"source":"Ch. 12 — Closing the Estate"},{"id":144,"type":"question","front":"Why might an executor keep valuations for 12 years even for an estate that owed no inheritance tax?","back":"The general limitation period for other potential claims still applies — Even without an IHT liability, the general 12-year limitation period for other claims still makes retention worthwhile.","chapter":12,"source":"Ch. 12 — Closing the Estate"},{"id":145,"type":"question","front":"When must an executor act immediately after being told they're named in a will?","back":"Nothing is legally required until after the funeral — An executor has no immediate legal obligation — there's time to take stock before anything must be done.","chapter":1,"source":"Ch. 1 — Understanding Your Role as an Executor"},{"id":146,"type":"question","front":"What pauses the death registration deadline?","back":"Coroner involvement — If the coroner is involved, the standard registration timeline is paused until their part of the process is complete.","chapter":2,"source":"Ch. 2 — The First Steps After a Death"},{"id":147,"type":"question","front":"What does the Law Society recommend when a straightforward will search comes up empty?","back":"Using the National Will Register — The National Will Register is the standard recommended next step once informal searching hasn't located a will.","chapter":3,"source":"Ch. 3 — Locating and Interpreting the Will"},{"id":148,"type":"question","front":"What generally makes probate necessary regardless of an asset's value?","back":"Property held solely in the deceased's name — Solely owned property will almost always require probate, regardless of its value.","chapter":4,"source":"Ch. 4 — Do You Actually Need Probate?"},{"id":149,"type":"term","front":"1975 Act claim","back":"A claim for reasonable financial provision from an estate, brought by an eligible person even where the will is entirely valid.","chapter":0,"source":"Glossary"},{"id":150,"type":"term","front":"Administrator","back":"A person appointed by the court to administer an estate when there's no valid will or executor.","chapter":0,"source":"Glossary"},{"id":151,"type":"term","front":"Assent","back":"The formal document transferring property ownership to a beneficiary.","chapter":0,"source":"Glossary"},{"id":152,"type":"term","front":"Benjamin Order","back":"A court order allowing distribution to proceed despite an untraceable beneficiary.","chapter":0,"source":"Glossary"},{"id":153,"type":"term","front":"Bereavement team","back":"A dedicated department many banks and providers use specifically for death-related queries.","chapter":0,"source":"Glossary"},{"id":154,"type":"term","front":"Caveat","back":"A formal notice preventing a grant being issued while a will's validity is disputed.","chapter":0,"source":"Glossary"},{"id":155,"type":"term","front":"Certified copy","back":"An official death certificate or grant copy issued by the relevant registry; photocopies are not accepted.","chapter":0,"source":"Glossary"},{"id":156,"type":"term","front":"Chattels","back":"Personal possessions such as furniture, jewellery, and household items.","chapter":0,"source":"Glossary"},{"id":157,"type":"term","front":"Codicil","back":"A separate, formally witnessed document that amends an existing will.","chapter":0,"source":"Glossary"},{"id":158,"type":"term","front":"Confirmation","back":"Scotland's equivalent of probate, granted by the Sheriff Court.","chapter":0,"source":"Glossary"},{"id":159,"type":"term","front":"Devastavit","back":"The legal principle underlying an executor's personal liability for mismanaging an estate.","chapter":0,"source":"Glossary"},{"id":160,"type":"term","front":"Direct Payment Scheme","back":"A scheme letting banks pay inheritance tax to HMRC directly from the deceased's account before probate.","chapter":0,"source":"Glossary"},{"id":161,"type":"term","front":"Estate accounts","back":"A record showing everything collected, paid out, and distributed during administration.","chapter":0,"source":"Glossary"},{"id":162,"type":"term","front":"Excepted estate","back":"An estate simple enough not to require a separate IHT400 form.","chapter":0,"source":"Glossary"},{"id":163,"type":"term","front":"Executor","back":"A person named in a will to administer the estate.","chapter":0,"source":"Glossary"},{"id":164,"type":"term","front":"Executor's year","back":"The common-law period, up to 12 months, before beneficiaries can demand distribution.","chapter":0,"source":"Glossary"},{"id":165,"type":"term","front":"Fiduciary duty","back":"The legal obligation to act in the beneficiaries' best interests, not the executor's own.","chapter":0,"source":"Glossary"},{"id":166,"type":"term","front":"Green form","back":"The certificate for burial or cremation, given at registration, needed by the funeral director.","chapter":0,"source":"Glossary"},{"id":167,"type":"term","front":"Insolvent estate","back":"An estate whose debts exceed its assets.","chapter":0,"source":"Glossary"},{"id":168,"type":"term","front":"Intestate","back":"Having died without a valid will.","chapter":0,"source":"Glossary"},{"id":169,"type":"term","front":"Joint tenants","back":"Joint property ownership with no defined shares; survivorship applies automatically.","chapter":0,"source":"Glossary"},{"id":170,"type":"term","front":"Limitation period","back":"The time within which most legal claims against an estate must be brought — generally 12 years.","chapter":0,"source":"Glossary"},{"id":171,"type":"term","front":"MCCD","back":"Medical certificate of cause of death — issued by a doctor, required to register a death.","chapter":0,"source":"Glossary"},{"id":172,"type":"term","front":"Mediation","back":"A private, faster alternative to court for resolving estate disputes.","chapter":0,"source":"Glossary"},{"id":173,"type":"term","front":"Missing beneficiary insurance","back":"Cover for a beneficiary who was untraceable at distribution later coming forward.","chapter":0,"source":"Glossary"},{"id":174,"type":"term","front":"Missing will insurance","back":"Cover for a later or different valid will emerging after distribution.","chapter":0,"source":"Glossary"},{"id":175,"type":"term","front":"Nil-rate band","back":"The £325,000 tax-free allowance every estate has before the 40% inheritance tax rate applies.","chapter":0,"source":"Glossary"},{"id":176,"type":"term","front":"Open market value","back":"The realistic price an asset would achieve from a willing buyer at the date of death.","chapter":0,"source":"Glossary"},{"id":177,"type":"term","front":"PA1A","back":"The application form for letters of administration, used when there's no will.","chapter":0,"source":"Glossary"},{"id":178,"type":"term","front":"PA1P","back":"The application form for a grant of probate, used when there's a valid will.","chapter":0,"source":"Glossary"},{"id":179,"type":"term","front":"Pecuniary legacy","back":"A fixed sum of money left in a will.","chapter":0,"source":"Glossary"},{"id":180,"type":"term","front":"Personal representative","back":"The umbrella term for executors and administrators, used on official forms.","chapter":0,"source":"Glossary"},{"id":181,"type":"term","front":"Potentially exempt transfer (PET)","back":"A lifetime gift that becomes fully tax-free if the giver survives seven years.","chapter":0,"source":"Glossary"},{"id":182,"type":"term","front":"Power reserved","back":"A status letting a named executor step back now while keeping the right to join the grant later.","chapter":0,"source":"Glossary"},{"id":183,"type":"term","front":"Quarter-up rule","back":"HMRC's method for valuing listed shares using date-of-death stock exchange prices.","chapter":0,"source":"Glossary"},{"id":184,"type":"term","front":"Reasonable financial provision","back":"The legal standard the court applies when deciding a 1975 Act claim.","chapter":0,"source":"Glossary"},{"id":185,"type":"term","front":"Receipt and discharge","back":"A beneficiary's written confirmation of receiving their share and accepting the estate accounts.","chapter":0,"source":"Glossary"},{"id":186,"type":"term","front":"Residence nil-rate band","back":"An additional allowance, up to £175,000, when a home passes to direct descendants.","chapter":0,"source":"Glossary"},{"id":187,"type":"term","front":"Residue","back":"Whatever remains of the estate after debts, expenses, and legacies are paid.","chapter":0,"source":"Glossary"},{"id":188,"type":"term","front":"RICS Red Book valuation","back":"A formal, accredited property valuation accepted as standard evidence by HMRC.","chapter":0,"source":"Glossary"},{"id":189,"type":"term","front":"Right of survivorship","back":"The automatic transfer of a jointly held asset to the surviving co-owner, outside probate.","chapter":0,"source":"Glossary"},{"id":190,"type":"term","front":"Secured debt","back":"A debt tied to a specific asset, such as a mortgage on a property.","chapter":0,"source":"Glossary"},{"id":191,"type":"term","front":"Section 27 notice","back":"A statutory advertisement inviting unknown creditors to come forward, protecting the executor after two months.","chapter":0,"source":"Glossary"},{"id":192,"type":"term","front":"Self-dealing rule","back":"The rule generally preventing an executor from buying estate assets without consent or court approval.","chapter":0,"source":"Glossary"},{"id":193,"type":"term","front":"Small estates procedure","back":"A simplified indemnity-based process some banks offer instead of requiring a full grant.","chapter":0,"source":"Glossary"},{"id":194,"type":"term","front":"Statement of truth","back":"The digital declaration executors sign online, replacing the old sworn oath.","chapter":0,"source":"Glossary"},{"id":195,"type":"term","front":"Statutory legacy","back":"The fixed sum (currently £322,000) a surviving spouse receives first under intestacy, where there are children.","chapter":0,"source":"Glossary"},{"id":196,"type":"term","front":"Taper relief","back":"A sliding-scale reduction in the tax rate on a lifetime gift, based on years survived after giving it.","chapter":0,"source":"Glossary"},{"id":197,"type":"term","front":"Tell Us Once","back":"A free service notifying multiple government departments of a death in one step.","chapter":0,"source":"Glossary"},{"id":198,"type":"term","front":"Tenants in common","back":"Joint property ownership with defined individual shares that pass via the will or intestacy.","chapter":0,"source":"Glossary"},{"id":199,"type":"term","front":"Testamentary capacity","back":"The mental ability required to understand and validly make a will.","chapter":0,"source":"Glossary"},{"id":200,"type":"term","front":"Testator","back":"The person who made the will.","chapter":0,"source":"Glossary"}]</script>
+
+<script>
+(function() {
+  "use strict";
+
+  var CARDS = JSON.parse(document.getElementById('cards-data').textContent);
+  var CHAPTER_TITLES = {
+    1: "Understanding Your Role as an Executor", 2: "The First Steps After a Death",
+    3: "Locating and Interpreting the Will", 4: "Do You Actually Need Probate?",
+    5: "Valuing the Estate", 6: "Inheritance Tax for Executors",
+    7: "Applying for the Grant of Probate", 8: "Managing Debts, Creditors, and Statutory Notices",
+    9: "Collecting In and Distributing the Estate", 10: "Executor Duties, Liability, and Avoiding Costly Mistakes",
+    11: "Handling Disputes and Contentious Probate", 12: "Closing the Estate"
+  };
+  var DECKS = [
+    { id: "d1", name: "Chapters 1\u20133", icon: "\uD83D\uDCCB", chapters: [1,2,3] },
+    { id: "d2", name: "Chapters 4\u20136", icon: "\uD83C\uDFE0", chapters: [4,5,6] },
+    { id: "d3", name: "Chapters 7\u20139", icon: "\u2696\uFE0F", chapters: [7,8,9] },
+    { id: "d4", name: "Chapters 10\u201312", icon: "\uD83D\uDD10", chapters: [10,11,12] },
+    { id: "glossary", name: "Glossary terms", icon: "\uD83D\uDCD6", chapters: [0] },
+    { id: "mixed", name: "Mixed review", icon: "\uD83D\uDD00", chapters: "all" }
+  ];
+
+  /* ---------------- in-memory state (no browser storage available in this sandbox) ---------------- */
+  var state = {
+    user: null,
+    onboarded: false,
+    view: "login",
+    activeDeck: null,
+    sheetDeck: null,
+    queue: [],
+    qIndex: 0,
+    flipped: false,
+    sessionKnown: 0,
+    sessionLearning: [],
+    settings: { fontSize: "normal", reminder: false },
+    cardState: {},   // id -> { box: 1-5, status: 'new'|'learning'|'known', bookmarked: bool, seen: n }
+    toast: null
+  };
+  CARDS.forEach(function(c) {
+    state.cardState[c.id] = { box: 1, status: "new", bookmarked: false, seen: 0 };
+  });
+
+  function setState(patch) { Object.assign(state, patch); render(); }
+
+  function showToast(msg) {
+    state.toast = msg;
+    render();
+    setTimeout(function() { state.toast = null; render(); }, 1600);
+  }
+
+  /* ---------------- helpers ---------------- */
+  function cardsForDeck(deck) {
+    if (!deck) return [];
+    if (deck.chapters === "all") {
+      var arr = CARDS.slice();
+      arr.sort(function(a, b) {
+        return state.cardState[a.id].box - state.cardState[b.id].box;
+      });
+      return arr;
+    }
+    return CARDS.filter(function(c) { return deck.chapters.indexOf(c.chapter) !== -1; });
+  }
+  function deckStats(deck) {
+    var cards = cardsForDeck(deck);
+    var known = cards.filter(function(c) { return state.cardState[c.id].status === "known"; }).length;
+    return { total: cards.length, known: known, pct: cards.length ? Math.round((known / cards.length) * 100) : 0 };
+  }
+  function overallStats() {
+    var known = CARDS.filter(function(c) { return state.cardState[c.id].status === "known"; }).length;
+    var learning = CARDS.filter(function(c) { return state.cardState[c.id].status === "learning"; }).length;
+    return { total: CARDS.length, known: known, learning: learning, newCount: CARDS.length - known - learning };
+  }
+  function shuffleArr(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+  function esc(s) {
+    var d = document.createElement("div");
+    d.textContent = s == null ? "" : String(s);
+    return d.innerHTML;
+  }
+
+  /* ---------------- actions ---------------- */
+  function startDeck(deck) {
+    var cards = shuffleArr(cardsForDeck(deck));
+    if (deck.chapters === "all") {
+      // mixed review: weight toward low-box (still-learning) cards, already sorted by box above; take up to 40
+      cards = cardsForDeck(deck).slice(0, 40);
+      cards = shuffleArr(cards);
+    }
+    setState({
+      view: "study", activeDeck: deck, sheetDeck: null,
+      queue: cards, qIndex: 0, flipped: false,
+      sessionKnown: 0, sessionLearning: []
+    });
+  }
+  function flip() { setState({ flipped: !state.flipped }); }
+  function goNext() {
+    if (state.qIndex >= state.queue.length - 1) { setState({ view: "summary" }); return; }
+    setState({ qIndex: state.qIndex + 1, flipped: false });
+  }
+  function goPrev() {
+    if (state.qIndex === 0) return;
+    setState({ qIndex: state.qIndex - 1, flipped: false });
+  }
+  function markCard(status) {
+    var card = state.queue[state.qIndex];
+    if (!card) return;
+    var cs = state.cardState[card.id];
+    cs.seen++;
+    if (status === "known") {
+      cs.status = "known";
+      cs.box = Math.min(5, cs.box + 1);
+      state.sessionKnown++;
+    } else {
+      cs.status = "learning";
+      cs.box = 1;
+      if (state.sessionLearning.indexOf(card.id) === -1) state.sessionLearning.push(card.id);
+    }
+    goNext();
+  }
+  function toggleBookmark() {
+    var card = state.queue[state.qIndex];
+    if (!card) return;
+    var cs = state.cardState[card.id];
+    cs.bookmarked = !cs.bookmarked;
+    showToast(cs.bookmarked ? "Bookmarked" : "Bookmark removed");
+  }
+  function reviewWeakOnes() {
+    var ids = state.sessionLearning;
+    var cards = CARDS.filter(function(c) { return ids.indexOf(c.id) !== -1; });
+    setState({ view: "study", queue: cards, qIndex: 0, flipped: false, sessionKnown: 0, sessionLearning: [] });
+  }
+  function resetProgress() {
+    CARDS.forEach(function(c) { state.cardState[c.id] = { box: 1, status: "new", bookmarked: false, seen: 0 }; });
+    showToast("Progress reset");
+    setState({ view: "dashboard" });
+  }
+
+  /* ---------------- keyboard shortcuts ---------------- */
+  document.addEventListener("keydown", function(e) {
+    if (state.view !== "study") return;
+    if (e.code === "Space") { e.preventDefault(); flip(); }
+    else if (e.code === "ArrowRight") { goNext(); }
+    else if (e.code === "ArrowLeft") { goPrev(); }
+    else if (e.key === "1") { markCard("learning"); }
+    else if (e.key === "2") { markCard("known"); }
+    else if (e.key.toLowerCase() === "b") { toggleBookmark(); }
+  });
+
+  /* ---------------- touch swipe (basic) ---------------- */
+  var touchStartX = null;
+  document.addEventListener("touchstart", function(e) {
+    if (state.view !== "study") return;
+    touchStartX = e.touches[0].clientX;
+  });
+  document.addEventListener("touchend", function(e) {
+    if (state.view !== "study" || touchStartX === null) return;
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 60) { dx > 0 ? goPrev() : goNext(); }
+    touchStartX = null;
+  });
+
+  /* ---------------- print export ---------------- */
+  function printDeck(deck) {
+    var cards = cardsForDeck(deck);
+    var w = window.open("", "_blank");
+    var html = "<html><head><title>Flashcards - " + esc(deck.name) + "</title>" +
+      "<style>body{font-family:Georgia,serif;padding:20px;} .c{border:1px solid #ccc;border-radius:8px;padding:14px;margin-bottom:10px;page-break-inside:avoid;} .f{font-weight:bold;margin-bottom:6px;} .b{color:#444;}</style></head><body>" +
+      "<h2>" + esc(deck.name) + " \u2014 " + cards.length + " cards</h2>";
+    cards.forEach(function(c, i) {
+      html += "<div class='c'><div class='f'>" + (i+1) + ". " + esc(c.front) + "</div><div class='b'>" + esc(c.back) + "</div></div>";
+    });
+    html += "</body></html>";
+    w.document.write(html);
+    w.document.close();
+    w.print();
+  }
+
+  /* ---------------- render ---------------- */
+  function render() {
+    var root = document.getElementById("app");
+    var html = "";
+    if (state.view === "login") html = renderLogin();
+    else if (state.view === "onboarding") html = renderOnboarding();
+    else if (state.view === "dashboard") html = renderDashboard();
+    else if (state.view === "study") html = renderStudy();
+    else if (state.view === "summary") html = renderSummary();
+    else if (state.view === "stats") html = renderStats();
+    else if (state.view === "settings") html = renderSettings();
+
+    if (state.sheetDeck) html += renderSheet(state.sheetDeck);
+    if (state.toast) html += '<div class="toast">' + esc(state.toast) + '</div>';
+
+    root.className = "app" + (state.settings.fontSize === "large" ? " font-large" : "");
+    root.innerHTML = html;
+    bindEvents();
+  }
+
+  function renderLogin() {
+    return '' +
+    '<div class="screen">' +
+      '<div class="login-hero">' +
+        '<div class="emblem">\uD83D\uDD11</div>' +
+        '<h1>The UK Probate Guide</h1>' +
+        '<p>Flashcards for first-time executors</p>' +
+      '</div>' +
+      '<h2>Welcome back</h2>' +
+      '<p class="muted">Enter any name to continue \u2014 there is no password to remember.</p>' +
+      '<input type="text" id="name-input" placeholder="Your name" style="margin-bottom:12px;">' +
+      '<div class="btn-row" style="margin-bottom:10px;">' +
+        '<button class="btn btn-primary" id="btn-login">Continue</button>' +
+      '</div>' +
+      '<button class="btn btn-ghost" id="btn-guest">Continue as guest</button>' +
+      '<div class="disclaimer">This demo build keeps you signed in only for this browser tab. There is no real account system, password protection, or cross-device sync in this version \u2014 progress will not be saved if you close or reload the page.</div>' +
+    '</div>';
+  }
+
+  function renderOnboarding() {
+    return '' +
+    '<div class="screen">' +
+      '<h1>What are you studying for?</h1>' +
+      '<p class="muted">This just tailors what shows first \u2014 you can always switch later.</p>' +
+      '<div style="display:flex; flex-direction:column; gap:10px; margin: 20px 0;">' +
+        '<button class="btn btn-ghost" data-goal="terms" style="justify-content:flex-start; padding:16px;">\uD83D\uDCD6&nbsp;&nbsp;Glossary terms</button>' +
+        '<button class="btn btn-ghost" data-goal="exam" style="justify-content:flex-start; padding:16px;">\u2705&nbsp;&nbsp;Exam-style practice</button>' +
+        '<button class="btn btn-ghost" data-goal="both" style="justify-content:flex-start; padding:16px;">\u2728&nbsp;&nbsp;Both</button>' +
+      '</div>' +
+      '<button class="btn btn-primary" id="btn-onboard-done">Get started</button>' +
+    '</div>';
+  }
+
+  function renderDashboard() {
+    var overall = overallStats();
+    var lastDeck = state.activeDeck;
+    var continueHtml = "";
+    if (lastDeck) {
+      var st = deckStats(lastDeck);
+      continueHtml = '' +
+      '<div class="continue-card">' +
+        '<div class="label">Continue studying</div>' +
+        '<h3>' + esc(lastDeck.name) + '</h3>' +
+        '<div class="meta">' + st.known + ' of ' + st.total + ' known</div>' +
+        '<button class="btn btn-gold" id="btn-continue">Resume deck</button>' +
+      '</div>';
+    } else {
+      continueHtml = '' +
+      '<div class="continue-card">' +
+        '<div class="label">Get started</div>' +
+        '<h3>Pick a deck below</h3>' +
+        '<div class="meta">200 cards across the full guide</div>' +
+      '</div>';
+    }
+
+    var deckTiles = DECKS.map(function(d) {
+      var st = deckStats(d);
+      return '' +
+      '<button class="deck-tile" data-deck="' + d.id + '">' +
+        '<span class="icon">' + d.icon + '</span>' +
+        '<h3>' + esc(d.name) + '</h3>' +
+        '<div class="count">' + st.total + ' cards</div>' +
+        renderMiniRing(st.pct) +
+      '</button>';
+    }).join("");
+
+    return '' +
+    '<div class="screen" style="padding-bottom:0;">' +
+      '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">' +
+        '<div>' +
+          '<div class="muted small">Welcome back</div>' +
+          '<h2 style="margin:0;">' + esc(state.user || "Guest") + '</h2>' +
+        '</div>' +
+      '</div>' +
+      continueHtml +
+      '<div class="stat-row">' +
+        '<div class="stat-box"><div class="num">' + overall.known + '</div><div class="lbl">Known</div></div>' +
+        '<div class="stat-box"><div class="num">' + overall.learning + '</div><div class="lbl">Learning</div></div>' +
+        '<div class="stat-box"><div class="num">' + overall.newCount + '</div><div class="lbl">New</div></div>' +
+      '</div>' +
+      '<h2>Decks</h2>' +
+      '<div class="deck-grid">' + deckTiles + '</div>' +
+    '</div>' +
+    renderBottomNav("dashboard");
+  }
+
+  function renderMiniRing(pct) {
+    var r = 12, c = 2 * Math.PI * r;
+    var offset = c - (pct / 100) * c;
+    return '' +
+    '<svg class="mini-ring" viewBox="0 0 32 32">' +
+      '<circle cx="16" cy="16" r="' + r + '" fill="none" stroke="var(--border)" stroke-width="3"/>' +
+      '<circle cx="16" cy="16" r="' + r + '" fill="none" stroke="var(--gold)" stroke-width="3" ' +
+        'stroke-dasharray="' + c + '" stroke-dashoffset="' + offset + '" stroke-linecap="round" transform="rotate(-90 16 16)"/>' +
+    '</svg>';
+  }
+
+  function renderSheet(deck) {
+    var st = deckStats(deck);
+    var mins = Math.max(1, Math.round(st.total * 0.35));
+    return '' +
+    '<div class="sheet-overlay" id="sheet-overlay">' +
+      '<div class="sheet">' +
+        '<div style="width:36px; height:4px; background:var(--border); border-radius:2px; margin: 0 auto 18px;"></div>' +
+        '<h2>' + esc(deck.icon) + ' ' + esc(deck.name) + '</h2>' +
+        '<p class="muted">' + st.total + ' cards \u00b7 about ' + mins + ' min \u00b7 ' + st.known + ' already known</p>' +
+        '<div class="btn-row" style="margin-top:16px;">' +
+          '<button class="btn btn-ghost" id="btn-sheet-print" style="flex:1;">\uD83D\uDDA8 Print</button>' +
+          '<button class="btn btn-primary" id="btn-sheet-start" style="flex:2;">Start</button>' +
+        '</div>' +
+        '<button class="btn btn-ghost" id="btn-sheet-cancel" style="margin-top:10px; border-color:transparent;">Cancel</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderStudy() {
+    if (!state.queue.length) {
+      return '<div class="screen"><div class="empty-state"><h3>No cards in this deck yet</h3><button class="btn btn-primary" id="btn-back-dash" style="margin-top:12px;">Back to dashboard</button></div></div>';
+    }
+    var card = state.queue[state.qIndex];
+    var cs = state.cardState[card.id];
+    var pct = Math.round(((state.qIndex) / state.queue.length) * 100);
+    return '' +
+    '<div class="screen">' +
+      '<div class="study-topbar">' +
+        '<button class="icon-btn" id="btn-exit-study">\u2715</button>' +
+        '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+        '<button class="icon-btn' + (cs.bookmarked ? ' bookmarked' : '') + '" id="btn-bookmark">' + (cs.bookmarked ? '\u2605' : '\u2606') + '</button>' +
+      '</div>' +
+      '<div class="muted small" style="text-align:center; margin-bottom:10px;">Card ' + (state.qIndex + 1) + ' of ' + state.queue.length + '</div>' +
+      '<div class="flip-scene">' +
+        '<div class="flip-card' + (state.flipped ? ' flipped' : '') + '" id="flip-card">' +
+          '<div class="flip-face flip-front serif">' +
+            '<div class="face-label">' + (card.type === "term" ? "Term" : "Question") + ' \u2014 tap to flip</div>' +
+            '<div class="face-text">' + esc(card.front) + '</div>' +
+          '</div>' +
+          '<div class="flip-face flip-back serif">' +
+            '<div class="face-label">' + (card.type === "term" ? "Definition" : "Answer") + '</div>' +
+            '<div class="face-text">' + esc(card.back) + '</div>' +
+            '<div class="face-source">' + esc(card.source) + '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="know-row">' +
+        '<button class="btn btn-learning" id="btn-learning">\uD83D\uDD01 Still learning</button>' +
+        '<button class="btn btn-know" id="btn-know">\u2713 Got it</button>' +
+      '</div>' +
+      '<div class="nav-row">' +
+        '<button class="btn btn-ghost btn-sm" id="btn-prev" ' + (state.qIndex === 0 ? "disabled" : "") + '>\u2190</button>' +
+        '<button class="btn btn-ghost" id="btn-shuffle-study" style="flex:1;">\uD83D\uDD00 Shuffle</button>' +
+        '<button class="btn btn-ghost btn-sm" id="btn-next">\u2192</button>' +
+      '</div>' +
+      '<div class="kbd-hint no-print"><kbd>space</kbd> flip \u00b7 <kbd>\u2190</kbd><kbd>\u2192</kbd> navigate \u00b7 <kbd>1</kbd> learning \u00b7 <kbd>2</kbd> know it \u00b7 <kbd>b</kbd> bookmark</div>' +
+    '</div>';
+  }
+
+  function renderSummary() {
+    var weak = CARDS.filter(function(c) { return state.sessionLearning.indexOf(c.id) !== -1; });
+    var chips = weak.slice(0, 6).map(function(c) {
+      return '<span class="review-chip">' + esc(c.front.length > 34 ? c.front.slice(0,34) + "\u2026" : c.front) + '</span>';
+    }).join("");
+    return '' +
+    '<div class="screen">' +
+      '<div class="summary-icon">\u2713</div>' +
+      '<h1 style="text-align:center;">Session complete</h1>' +
+      '<p class="muted" style="text-align:center;">' + state.queue.length + ' cards reviewed</p>' +
+      '<div class="stat-row">' +
+        '<div class="stat-box"><div class="num">' + state.sessionKnown + '</div><div class="lbl">Marked known</div></div>' +
+        '<div class="stat-box"><div class="num">' + state.sessionLearning.length + '</div><div class="lbl">Still learning</div></div>' +
+      '</div>' +
+      (weak.length ? (
+        '<h3 style="margin-top:20px;">Worth another look</h3>' +
+        '<div style="margin-bottom:16px;">' + chips + '</div>' +
+        '<button class="btn btn-gold" id="btn-review-weak" style="margin-bottom:10px;">Review these now</button>'
+      ) : '<p class="muted" style="margin-top:20px;">Nothing flagged as still-learning this round \u2014 nice work.</p>') +
+      '<button class="btn btn-primary" id="btn-summary-dash">Back to dashboard</button>' +
+    '</div>';
+  }
+
+  function renderStats() {
+    var items = [];
+    for (var ch = 1; ch <= 12; ch++) {
+      var chCards = CARDS.filter(function(c) { return c.chapter === ch; });
+      var known = chCards.filter(function(c) { return state.cardState[c.id].status === "known"; }).length;
+      var pct = chCards.length ? known / chCards.length : 0;
+      var dotClass = pct >= 0.99 ? "gold" : (pct > 0 ? "partial" : "");
+      items.push('' +
+        '<div class="roadmap-item">' +
+          '<div class="roadmap-dot ' + dotClass + '">' + (pct >= 0.99 ? "\u2713" : ch) + '</div>' +
+          '<div>' +
+            '<div class="roadmap-title">Ch. ' + ch + ' \u2014 ' + esc(CHAPTER_TITLES[ch]) + '</div>' +
+            '<div class="roadmap-sub">' + known + ' of ' + chCards.length + ' cards known</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+    var overall = overallStats();
+    var bookmarked = CARDS.filter(function(c) { return state.cardState[c.id].bookmarked; }).length;
+    return '' +
+    '<div class="screen" style="padding-bottom:0;">' +
+      '<h1>Your progress</h1>' +
+      '<div class="stat-row">' +
+        '<div class="stat-box"><div class="num">' + overall.known + '/' + overall.total + '</div><div class="lbl">Known</div></div>' +
+        '<div class="stat-box"><div class="num">' + bookmarked + '</div><div class="lbl">Bookmarked</div></div>' +
+        '<div class="stat-box"><div class="num">' + Math.round((overall.known/overall.total)*100) + '%</div><div class="lbl">Complete</div></div>' +
+      '</div>' +
+      '<h2>The executor\u2019s roadmap</h2>' +
+      '<p class="muted small">Fills in gold as you mark cards known in each chapter.</p>' +
+      '<div class="roadmap">' + items.join("") + '</div>' +
+    '</div>' +
+    renderBottomNav("stats");
+  }
+
+  function renderSettings() {
+    var s = state.settings;
+    return '' +
+    '<div class="screen" style="padding-bottom:0;">' +
+      '<h1>Settings</h1>' +
+      '<div class="card-white">' +
+        '<div class="setting-row">' +
+          '<div><h3 style="margin:0;">Card text size</h3><div class="muted small">Applies to flashcard front and back</div></div>' +
+          '<div class="seg">' +
+            '<button data-font="normal" class="' + (s.fontSize === "normal" ? "active" : "") + '">A</button>' +
+            '<button data-font="large" class="' + (s.fontSize === "large" ? "active" : "") + '" style="font-size:16px;">A</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="setting-row">' +
+          '<div><h3 style="margin:0;">Daily reminder</h3><div class="muted small">Visual toggle only in this demo \u2014 no real notifications are sent</div></div>' +
+          '<div class="toggle' + (s.reminder ? ' on' : '') + '" id="toggle-reminder"></div>' +
+        '</div>' +
+        '<div class="setting-row">' +
+          '<div><h3 style="margin:0;">Export all cards</h3><div class="muted small">Print-friendly PDF of all 200 cards</div></div>' +
+          '<button class="btn btn-ghost btn-sm" id="btn-export-all">Export</button>' +
+        '</div>' +
+        '<div class="setting-row">' +
+          '<div><h3 style="margin:0;">Report a card issue</h3><div class="muted small">Flag anything that looks wrong</div></div>' +
+          '<button class="btn btn-ghost btn-sm" id="btn-report">Report</button>' +
+        '</div>' +
+      '</div>' +
+      '<button class="btn btn-ghost" id="btn-reset-progress" style="margin-top:16px; border-color:var(--warning); color:var(--warning);">Reset all progress</button>' +
+      '<button class="btn btn-ghost" id="btn-signout" style="margin-top:10px;">Sign out</button>' +
+      '<div class="disclaimer" style="margin-top:16px;">Reminders, card-issue reports, and account sign-out are all local to this demo session \u2014 connecting them to real notifications, a feedback inbox, or persistent accounts needs a backend, which this build does not include.</div>' +
+    '</div>' +
+    renderBottomNav("settings");
+  }
+
+  function renderBottomNav(active) {
+    var items = [
+      { id: "dashboard", icon: "\uD83C\uDFE0", label: "Home" },
+      { id: "stats", icon: "\uD83D\uDDFA\uFE0F", label: "Progress" },
+      { id: "settings", icon: "\u2699\uFE0F", label: "Settings" }
+    ];
+    return '<div class="bottom-nav no-print">' + items.map(function(it) {
+      return '<button class="nav-btn' + (active === it.id ? " active" : "") + '" data-nav="' + it.id + '">' +
+        '<span class="nav-icon">' + it.icon + '</span>' + it.label + '</button>';
+    }).join("") + '</div>';
+  }
+
+  /* ---------------- event binding ---------------- */
+  function bindEvents() {
+    var byId = function(id) { return document.getElementById(id); };
+
+    if (byId("btn-login")) byId("btn-login").onclick = function() {
+      var v = byId("name-input").value.trim();
+      setState({ user: v || "Guest", view: "onboarding" });
+    };
+    if (byId("btn-guest")) byId("btn-guest").onclick = function() {
+      setState({ user: "Guest", view: "onboarding" });
+    };
+
+    var goalBtns = document.querySelectorAll("[data-goal]");
+    goalBtns.forEach(function(b) {
+      b.onclick = function() {
+        goalBtns.forEach(function(x) { x.style.borderColor = "var(--border)"; x.style.background = "transparent"; });
+        b.style.borderColor = "var(--gold)"; b.style.background = "var(--warning-bg)";
+      };
+    });
+    if (byId("btn-onboard-done")) byId("btn-onboard-done").onclick = function() {
+      setState({ onboarded: true, view: "dashboard" });
+    };
+
+    document.querySelectorAll("[data-nav]").forEach(function(b) {
+      b.onclick = function() { setState({ view: b.getAttribute("data-nav") }); };
+    });
+
+    if (byId("btn-continue")) byId("btn-continue").onclick = function() { startDeck(state.activeDeck); };
+
+    document.querySelectorAll("[data-deck]").forEach(function(b) {
+      b.onclick = function() {
+        var deck = DECKS.filter(function(d) { return d.id === b.getAttribute("data-deck"); })[0];
+        setState({ sheetDeck: deck });
+      };
+    });
+    if (byId("sheet-overlay")) byId("sheet-overlay").onclick = function(e) {
+      if (e.target.id === "sheet-overlay") setState({ sheetDeck: null });
+    };
+    if (byId("btn-sheet-cancel")) byId("btn-sheet-cancel").onclick = function() { setState({ sheetDeck: null }); };
+    if (byId("btn-sheet-start")) byId("btn-sheet-start").onclick = function() { startDeck(state.sheetDeck); };
+    if (byId("btn-sheet-print")) byId("btn-sheet-print").onclick = function() { printDeck(state.sheetDeck); };
+
+    if (byId("flip-card")) byId("flip-card").onclick = flip;
+    if (byId("btn-learning")) byId("btn-learning").onclick = function() { markCard("learning"); };
+    if (byId("btn-know")) byId("btn-know").onclick = function() { markCard("known"); };
+    if (byId("btn-prev")) byId("btn-prev").onclick = goPrev;
+    if (byId("btn-next")) byId("btn-next").onclick = goNext;
+    if (byId("btn-bookmark")) byId("btn-bookmark").onclick = toggleBookmark;
+    if (byId("btn-exit-study")) byId("btn-exit-study").onclick = function() { setState({ view: "dashboard" }); };
+    if (byId("btn-shuffle-study")) byId("btn-shuffle-study").onclick = function() {
+      setState({ queue: shuffleArr(state.queue), qIndex: 0, flipped: false });
+    };
+    if (byId("btn-back-dash")) byId("btn-back-dash").onclick = function() { setState({ view: "dashboard" }); };
+
+    if (byId("btn-review-weak")) byId("btn-review-weak").onclick = reviewWeakOnes;
+    if (byId("btn-summary-dash")) byId("btn-summary-dash").onclick = function() { setState({ view: "dashboard" }); };
+
+    document.querySelectorAll("[data-font]").forEach(function(b) {
+      b.onclick = function() {
+        state.settings.fontSize = b.getAttribute("data-font");
+        render();
+      };
+    });
+    if (byId("toggle-reminder")) byId("toggle-reminder").onclick = function() {
+      state.settings.reminder = !state.settings.reminder;
+      showToast(state.settings.reminder ? "Reminder enabled (demo only)" : "Reminder disabled");
+    };
+    if (byId("btn-export-all")) byId("btn-export-all").onclick = function() {
+      printDeck({ name: "All cards", chapters: "all" });
+    };
+    if (byId("btn-report")) byId("btn-report").onclick = function() {
+      showToast("Thanks \u2014 flagged for review (demo only, not sent anywhere yet)");
+    };
+    if (byId("btn-reset-progress")) byId("btn-reset-progress").onclick = function() {
+      if (confirm("Reset all progress? This cannot be undone.")) resetProgress();
+    };
+    if (byId("btn-signout")) byId("btn-signout").onclick = function() {
+      setState({ user: null, view: "login", onboarded: false, activeDeck: null });
+    };
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
